@@ -1,0 +1,26 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+static/bpmn-viewer/node_modules/
+static/bpmn-viewer/dist/
+
+# Local environment/config
+.env
+.env.*
+!.env.example
+
+# Editor / OS
+.idea/
+.vscode/
+Thumbs.db
+
+# Dependency manager caches
+.npm/
+.pnpm-store/
+
+# Test / coverage output
+coverage/
+
+# Forge local artifacts
+.forge/

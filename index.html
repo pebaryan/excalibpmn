@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ExcaliBPMN Viewer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <h1>ExcaliBPMN Viewer</h1>
+        <div class="actions">
+          <label class="file-input">
+            Load BPMN
+            <input id="file-input" type="file" accept=".bpmn,.xml" />
+          </label>
+          <button id="sample-btn" type="button">Load Sample</button>
+        </div>
+      </header>
+
+      <section id="dropzone" class="dropzone">
+        <p>Drop a BPMN file here or use the Load BPMN button.</p>
+      </section>
+
+      <section id="viewer" class="viewer"></section>
+
+      <footer class="status" id="status">Ready.</footer>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

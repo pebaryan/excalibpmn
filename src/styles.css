@@ -1,0 +1,175 @@
+:root {
+  --paper: #f8f1df;
+  --ink: #2c2c2c;
+  --accent: #e17f3f;
+  --muted: #5f5b53;
+  --surface: #fffdf7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background:
+    radial-gradient(circle at 10% 15%, #f3e9cc 0 12%, transparent 13%),
+    radial-gradient(circle at 85% 80%, #efe0b8 0 15%, transparent 16%),
+    linear-gradient(160deg, #f7edd2, #f3e6c5 55%, #f0dfba);
+  color: var(--ink);
+  font-family: "Patrick Hand", "Comic Sans MS", cursive;
+}
+
+body {
+  padding: 20px;
+}
+
+.app-shell {
+  height: calc(100% - 40px);
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 12px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.8vw, 2.1rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.file-input,
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 7px 14px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  box-shadow: 2px 3px 0 #00000030;
+  transition: transform 120ms ease;
+}
+
+.file-input:hover,
+button:hover {
+  transform: translate(-1px, -1px);
+}
+
+.file-input input {
+  display: none;
+}
+
+.dropzone {
+  border: 2.5px dashed var(--muted);
+  border-radius: 14px;
+  background: #fff9ec;
+  padding: 12px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.dropzone.hidden {
+  display: none;
+}
+
+.dropzone.dragging {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.viewer {
+  min-height: 350px;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow:
+    inset 0 0 0 2px #ffffff80,
+    3px 4px 0 #00000038;
+  overflow: hidden;
+  position: relative;
+}
+
+.viewer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(transparent 97%, #00000008 100%),
+    linear-gradient(90deg, transparent 97%, #00000006 100%);
+  background-size: 20px 20px;
+  mix-blend-mode: multiply;
+}
+
+.viewer .djs-container,
+.viewer svg {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.viewer .djs-element .djs-label {
+  font-family: "Patrick Hand", "Comic Sans MS", cursive !important;
+}
+
+.viewer .sketch-clone path,
+.viewer .sketch-clone line,
+.viewer .sketch-clone polygon {
+  mix-blend-mode: multiply;
+}
+
+.status {
+  color: var(--muted);
+  min-height: 1.2em;
+}
+
+.status[data-error='true'] {
+  color: #9e2f2f;
+}
+
+@media (max-width: 780px) {
+  body {
+    padding: 12px;
+  }
+
+  .app-shell {
+    height: calc(100% - 24px);
+    grid-template-rows: auto auto 1fr auto;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .file-input,
+  button {
+    flex: 1;
+    min-width: 140px;
+  }
+}
